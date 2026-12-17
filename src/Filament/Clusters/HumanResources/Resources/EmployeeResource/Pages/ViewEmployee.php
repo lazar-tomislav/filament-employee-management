@@ -58,7 +58,7 @@ class ViewEmployee extends Page implements HasSchemas
             'Adresa' => $this->record->address ?? "-",
             'Grad' => $this->record->city ?? "-",
             "Napomena" => $this->record->note ?? "-",
-            "Uloga" => ucwords(str_replace('_', ' ', $this->record->user->roles->pluck("name")->join(", "))),
+            'Uloga' => ucwords(str_replace('_', ' ', $this->record->user?->roles->pluck('name')->join(', ') ?? '')) ?: '-',
         ];
     }
 
